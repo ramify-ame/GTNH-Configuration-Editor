@@ -1,0 +1,113 @@
+.group-toolbar,
+.page-tabs,
+.preset-actions,
+.suggestions {
+  display: flex;
+  align-items: center;
+}
+.group-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-content: space-between;
+  min-height: clamp(53px, 6.8vh, 66px);
+  background: var(--bg);
+  gap: 12px;
+}
+.page-tabs {
+  gap: 20px;
+}
+.page-tabs button {
+  position: relative;
+  height: 33px;
+  color: var(--sub);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.page-tabs button[aria-pressed='true'] {
+  color: var(--accent-soft);
+}
+.page-tabs button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.page-tabs button:hover {
+  color: var(--ink);
+}
+.page-tabs span {
+  font: 11px var(--mono);
+  padding: 1px 5px;
+  color: var(--accent-soft);
+  border-radius: 5px;
+  background: #493621;
+}
+.page-tabs .problem {
+  color: var(--danger);
+  background: #502b2d;
+}
+.preset-actions {
+  gap: 10px;
+}
+.preset-actions button {
+  height: 30px;
+  padding-inline: 10px;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.my-presets {
+  border: 1px solid var(--line-light);
+  color: var(--text);
+  background: var(--surface);
+}
+.my-presets:hover {
+  border-color: #566172;
+  background: #262d39;
+}
+.suggestions,
+.utility-preset {
+  border: 1px solid #59442d;
+  color: var(--accent-soft);
+  background: #30271f;
+  border-radius: 8px;
+}
+.suggestions button {
+  height: 28px;
+  border-radius: 7px 0 0 7px;
+}
+.suggestions button:last-child {
+  padding-inline: 6px;
+  border-left: 1px solid #59442d;
+  border-radius: 0 7px 7px 0;
+}
+.suggestions button:disabled {
+  color: #baa07a;
+}
+.suggestions button:enabled:hover,
+.utility-preset:hover {
+  color: #ffe3ae;
+  background: #493722;
+}
+@media (max-width: 910px) {
+  .page-tabs {
+    gap: 13px;
+  }
+  .page-tabs button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .preset-actions {
+    gap: 7px;
+  }
+}
+@media (max-width: 660px) {
+  .group-toolbar {
+    flex-wrap: wrap;
+    padding-block: 8px;
+    gap: 6px;
+  }
+}

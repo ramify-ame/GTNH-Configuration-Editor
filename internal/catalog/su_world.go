@@ -1,0 +1,70 @@
+package catalog
+
+var worldOptions = []Option{
+	{
+		Section: "su-sleep",
+		Title:   "按睡眠比例跳夜",
+		Hint:    "达到指定比例即可跳过夜晚",
+		Detail:  "按玩家睡眠比例决定是否跳过夜晚。已有世界读取游戏规则 playersSleepingPercentage。",
+		Group:   "world",
+		Type:    "B",
+		Key:     "enable_player_sleeping_percentage",
+		Default: "true",
+		Preset:  "true",
+	},
+	{
+		Section: "su-sleep",
+		Title:   "新世界睡眠比例",
+		Hint:    "0 至 100% · 只决定初始值",
+		Detail:  "仅在创建世界时设置初始值。已有世界由服主在游戏中执行 /gamerule playersSleepingPercentage 25 即可改成 25%。",
+		Group:   "world",
+		Type:    "I",
+		Key:     "player_sleeping_percentage",
+		Default: "50",
+		Preset:  "25",
+		Range:   &Range{Min: 0, Max: 100, Step: 1, Unit: "%"},
+	},
+}
+
+var chunkOptions = []Option{
+	{
+		Section: "su-chunks",
+		Title:   "允许区块认领",
+		Hint:    "认领后可启用保护与常加载",
+		Detail:  "GTNH 通常默认关闭。开启后玩家可以通过地图界面认领区块。若常加载开关已开，启用认领也会使常加载可用。",
+		Group:   "world",
+		Type:    "B",
+		Key:     "chunk_claiming",
+		Default: "false",
+	},
+	{
+		Section: "su-chunks",
+		Title:   "允许区块常加载",
+		Hint:    "启用前请考虑每队额度和离线负载",
+		Detail:  "只有启用区块认领时才生效。请先安排每队额度并评估无人在线时的服务器负载。允许常加载并不会自动加载所有已认领的区块。",
+		Group:   "world",
+		Type:    "B",
+		Key:     "chunk_loading",
+		Default: "true",
+	},
+	{
+		Section: "su-chunks",
+		Title:   "区块保护 · 防破坏",
+		Hint:    "限制他人破坏已认领区块内的方块",
+		Detail:  "通过 teams 分组的 grief_protection 控制已认领区块的方块破坏保护。交互权限可单独调整。",
+		Group:   "teams",
+		Type:    "B",
+		Key:     "grief_protection",
+		Default: "true",
+	},
+	{
+		Section: "su-chunks",
+		Title:   "区块保护 · 防交互",
+		Hint:    "限制他人使用已认领区块内的方块",
+		Detail:  "通过 teams 分组的 interaction_protection 控制已认领区块内的方块交互保护，例如打开容器。",
+		Group:   "teams",
+		Type:    "B",
+		Key:     "interaction_protection",
+		Default: "true",
+	},
+}

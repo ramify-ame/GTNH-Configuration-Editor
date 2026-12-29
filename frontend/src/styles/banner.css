@@ -1,0 +1,149 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(112px, 15.2vh, 172px);
+  padding: 12px clamp(19px, 2.25vw, 32px);
+  border: 1px solid #373f4c;
+  border-radius: var(--radius);
+  background: #1d222b;
+}
+.landscape {
+  position: absolute;
+  width: 72%;
+  inset: 0 0 0 auto;
+  z-index: -2;
+  background: url('../../assets/skyline.svg') right center/100% 100% no-repeat;
+  pointer-events: none;
+}
+.loaded .landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1d222b 1%, #1d222b96 25%, transparent 54%);
+}
+.banner-info {
+  width: 64%;
+}
+.instance-line {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.instance-line h1 {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-shadow: 0 1px 6px #13171f77;
+}
+.banner .guide,
+.banner .path {
+  color: #b7bfce;
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1.5;
+  width: 86%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.banner .path {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  width: 80%;
+}
+.directory-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: clamp(10px, 1.5vh, 18px);
+}
+.directory-actions .primary,
+.directory-actions .secondary {
+  height: 32px;
+}
+.directory-actions .primary {
+  font-size: 13px;
+}
+.directory-actions .secondary {
+  background: #2b323f;
+}
+.directory-actions .secondary:hover {
+  background: #394250;
+}
+.directory-actions .small-icon {
+  color: #abb4c5;
+}
+.read-status {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--mint);
+  background: #213734;
+  border: 1px solid #34564d;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 3px 8px;
+  gap: 6px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.read-status i {
+  display: block;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.read-status.partial {
+  color: var(--accent-soft);
+  background: #3a3026;
+  border-color: #5b4933;
+  gap: 5px;
+}
+.read-status.partial:hover {
+  border-color: #966d36;
+}
+.read-status.partial svg {
+  margin-right: -4px;
+}
+
+@media (max-width: 950px) {
+  .banner h1 {
+    font-size: 20px;
+  }
+  .banner .guide {
+    font-size: 12px;
+    width: 100%;
+    white-space: normal;
+  }
+  .banner-info {
+    width: 59%;
+  }
+  .banner .path {
+    width: 95%;
+  }
+  .landscape {
+    width: 78%;
+    right: -7%;
+  }
+}
+@media (min-width: 1280px) {
+  .landscape {
+    width: min(72%, 95vh);
+  }
+}
+@media (max-width: 700px) {
+  .banner-info {
+    width: 78%;
+  }
+  .landscape {
+    opacity: 0.5;
+  }
+  .banner .guide {
+    max-width: 90%;
+  }
+}

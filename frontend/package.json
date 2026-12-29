@@ -1,0 +1,27 @@
+{
+  "name": "gtnh-panel",
+  "version": "0.0.2",
+  "author": "trico",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "format": "prettier --write src test build.mjs index.html package.json ../winres/winres.json",
+    "test": "node --test test/domain.test.js"
+  },
+  "dependencies": {
+    "@preact/signals": "2.12.0",
+    "lucide-preact": "0.552.0",
+    "preact": "10.27.2"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3"
+  },
+  "prettier": {
+    "printWidth": 96,
+    "singleQuote": true,
+    "endOfLine": "lf"
+  }
+}

@@ -16,10 +16,16 @@
 .settings-stack {
   display: grid;
   min-width: 0;
-  gap: clamp(12px, 1.8vh, 20px);
+  gap: clamp(10px, 1.55vh, 20px);
 }
 .utilities-page {
   align-items: start;
+}
+.general-page {
+  --row: clamp(46px, calc(8.2vh - 20px), 76px);
+}
+.general-page .setting-info {
+  padding-block: 3px;
 }
 .group {
   --inset: clamp(16px, 1.85vw, 26px);

@@ -4,22 +4,25 @@ import { app, runtime } from './desktop.js';
 import { chooseDirectory, dropDirectory, openDirectory, switchMode } from './directories.js';
 import { confirmAction, dialog, report } from './feedback.js';
 import { busy, connected, hasDrafts, session } from './workspace.js';
+import { chooseMods, inventory, listenForUpdates, scanMods, updatesOpen } from './updates.js';
 
 function shortcuts(event) {
   if (busy.value || dialog.value) return;
   if (event.key === 'F5') {
     event.preventDefault();
-    if (connected.value) openDirectory(session.value.root);
+    if (updatesOpen.value) scanMods(inventory.value.folder);
+    else if (connected.value) openDirectory(session.value.root);
   }
   if (!event.ctrlKey || event.altKey) return;
   switch (event.key.toLowerCase()) {
     case 's':
       event.preventDefault();
-      applyChanges();
+      if (!updatesOpen.value) applyChanges();
       break;
     case 'o':
       event.preventDefault();
-      chooseDirectory();
+      if (updatesOpen.value) chooseMods();
+      else chooseDirectory();
       break;
   }
 }
@@ -40,9 +43,16 @@ function confirmExit() {
 }
 
 export function startDesktop() {
+  listenForUpdates();
   runtime.EventsOn('confirm-exit', confirmExit);
   runtime.OnFileDrop((_x, _y, paths) => {
-    if (!busy.value && !dialog.value) dropDirectory(paths);
+    if (busy.value || dialog.value) return;
+    if (updatesOpen.value) {
+      if (paths.length === 1) scanMods(paths[0]);
+      else report('一次选择一个目录', '请拖入一个模组文件夹或游戏实例。');
+    } else {
+      dropDirectory(paths);
+    }
   }, true);
   window.addEventListener('keydown', shortcuts);
   effect(() => {

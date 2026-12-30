@@ -1,4 +1,5 @@
 import { durationProblem } from './durations.js';
+import { lossPercent } from './network.js';
 
 export function isRank(item) {
   return item.section === 'su-rank';
@@ -17,7 +18,8 @@ export function display(item, value) {
   if (item.type === 'B') return value.toLowerCase() === 'true' ? '开启' : '关闭';
   if (item.timer) return value;
   const unit = item.range.unit;
-  if (unit === '每方块' || unit === '系数') return value;
+  if (unit === '系数') return value + '（' + lossPercent(value) + '%）';
+  if (unit === '每方块') return value;
   return value + (unit === '%' ? '%' : ' ' + unit);
 }
 

@@ -62,6 +62,7 @@ await build({
   define: {
     APP_VERSION: JSON.stringify(metadata.version),
     APP_AUTHOR: JSON.stringify(metadata.author),
+    DEFAULT_MOD_DIRECTORY: JSON.stringify(process.env.GTNH_MOD_DIRECTORY || ''),
     OPEN_SOURCE_NOTICES: JSON.stringify(notices),
   },
 });

@@ -4,7 +4,7 @@ import { Group } from './Group.jsx';
 
 export function GeneralPage() {
   return (
-    <div class="grid">
+    <div class="grid general-page">
       <div class="settings-stack">
         <Group id="world" title="基础设置" icon={Globe}>
           {isServer.value && (

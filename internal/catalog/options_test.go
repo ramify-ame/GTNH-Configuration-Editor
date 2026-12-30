@@ -60,6 +60,16 @@ func TestCatalogForBothInstallations(t *testing.T) {
 	if value, err := options["downlinkLoss"].Normalize("0.125"); err != nil || value != "0.125" {
 		t.Fatalf("下行损耗 %q，%v", value, err)
 	}
+	dynamo := options["dynamoLoss"]
+	if dynamo.Key != "SecondaryUplinkLossEU" || dynamo.Group != "general" || dynamo.Default != "0.1" {
+		t.Fatalf("动力仓损耗定义不符 %v", dynamo)
+	}
+	if value, err := dynamo.Normalize("0"); err != nil || value != "0" {
+		t.Fatalf("动力仓无损上行 %q，%v", value, err)
+	}
+	if _, err := dynamo.Normalize("1.01"); err == nil {
+		t.Fatal("动力仓损耗不应超过 100%")
+	}
 	for _, opt := range catalog.RankOptions([]string{"player", "admin"}) {
 		if opt.Type == "I" {
 			if _, err := opt.Normalize("30000"); err != nil {

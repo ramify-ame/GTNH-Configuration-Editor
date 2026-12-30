@@ -8,15 +8,18 @@ import (
 
 	"trico/gtnh/internal/backup"
 	"trico/gtnh/internal/editor"
+	"trico/gtnh/internal/github"
 )
 
 type App struct {
 	ctx     context.Context
 	pending atomic.Bool
+	github  *github.Client
 }
 
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
+	a.github = github.New()
 }
 
 func (a *App) beforeClose(ctx context.Context) bool {

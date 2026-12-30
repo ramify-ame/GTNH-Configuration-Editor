@@ -54,14 +54,16 @@
   font-weight: 600;
   letter-spacing: 0.035em;
 }
+.brand-title {
+  display: grid;
+  line-height: 1.2;
+  gap: 3px;
+}
 .brand small {
   color: var(--sub);
-  font: 11px var(--mono);
-  padding: 3px 6px;
-  margin-top: 3px;
-  border-radius: 5px;
-  border: 1px solid #343a46;
-  background: #222730;
+  font-size: 11px;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
 }
 
 .tabs {
@@ -76,9 +78,18 @@
   position: relative;
   height: 31px;
   min-width: 105px;
+  padding-inline: 12px;
   border-radius: 7px;
   color: var(--sub);
   font-size: 13px;
+}
+.tab-count {
+  min-width: 18px;
+  padding-inline: 4px;
+  border-radius: 5px;
+  font: 600 11px/17px var(--mono);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .tab[aria-pressed='true'] {
@@ -271,6 +282,7 @@
 @media (max-width: 910px) {
   .tab {
     min-width: 90px;
+    padding-inline: 8px;
   }
   .brand {
     gap: 7px;
@@ -282,9 +294,6 @@
   .brand strong,
   .brand strong span {
     font-size: 16px;
-  }
-  .brand small {
-    display: none;
   }
   .header-actions,
   .footer-actions {
@@ -312,7 +321,8 @@
   .apply {
     min-width: 112px;
   }
-  .brand strong span {
+  .brand strong span,
+  .brand small {
     display: none;
   }
 }

@@ -1,5 +1,6 @@
 import { Info, RotateCcw, ChevronRight } from 'lucide-preact';
 import { current } from '../domain/drafts.js';
+import { networkCaption } from '../domain/network.js';
 import { differs, display, invalidReason, isRank } from '../domain/values.js';
 import { show } from '../state/feedback.js';
 import { connected, revert, session } from '../state/workspace.js';
@@ -9,11 +10,7 @@ import { TimerControl } from './TimerControl.jsx';
 
 function caption(item, value, dirty) {
   if (item.issue) return item.hint;
-  if (item.id === 'downlinkLoss') {
-    const cost = Number((100 + 100 * Number(value)).toFixed(4));
-    const lead = dirty ? '原值 ' + item.value : 'GTSWN';
-    return lead + ' · 取电 100 EU，电网扣 ' + cost + ' EU';
-  }
+  if (item.mod === 'GTSWN') return networkCaption(item, value, dirty);
   if (isRank(item) && value === '') {
     return dirty ? '应用时移除此项，恢复继承' : '使用父组或模组的默认规则';
   }

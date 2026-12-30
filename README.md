@@ -1,12 +1,12 @@
 # GTNH-Configuration Editor · GTNH 配置助手
 
-在 Windows 上编辑 GregTech: New Horizons 的客户端与服务端配置。助手读取实例中的实际设置，支持保存多套预设、按权限组调整 ServerUtilities 规则，并在写入前自动备份原文件。
+在 Windows 上编辑 GregTech: New Horizons 的客户端与服务端配置，或查询附加模组的 GitHub 发布版本。助手读取实例中的实际设置，支持保存多套预设、按权限组调整 ServerUtilities 规则，并在写入前自动备份原文件。
 
 **[下载 Windows x64 应用](https://github.com/ramify-ame/GTNH-Configuration-Editor/releases/latest)** · [全部版本](https://github.com/ramify-ame/GTNH-Configuration-Editor/releases) · [从源码构建](#从源码构建) · [许可协议](LICENSE)
 
 在 Release 页面的 **Assets** 中下载 `.exe`，双击运行即可。需要 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。编辑配置时无需联网。
 
-> 使用前先退出游戏或停服。助手是独立的桌面程序，请直接运行，勿放入 `mods` 目录。
+> 写入配置前请退出游戏或停服。助手是独立的桌面程序，请直接运行，勿放入 `mods` 目录。
 
 ## 使用方法
 
@@ -23,6 +23,19 @@
 | 递增或递减数值 | ↑ / ↓ |
 | 恢复正在编辑的值，或关闭详情 | Esc |
 | 应用到当前目录 | Ctrl + S |
+
+## 模组更新
+
+1. 打开「模组更新」，选择或拖入 `模组`、`mods`、它们的上级目录或启动器实例。助手会递归读取子目录，同时查找与 `模组` 同级的 `oou`，或实例下的 `config/OmniOcular`。此页面单独记住查询目录，切换页面不会清空配置草稿。
+2. 点击「一键查询」重新读取本地文件并访问 GitHub。查询会逐项显示结果，可中途停止。可按状态筛选、按名称或仓库搜索、复制更新清单，或点击右侧箭头打开对应的发布页。请在更新前自行确认整合包版本和前置依赖。
+3. 只想查看本地清单时，按 F5 或点击「重新扫描」。Ctrl + O 在本页选择模组目录，Ctrl + S 不会写入配置。助手不安装或替换模组，不向仓库发送本地路径或文件内容。
+
+查询范围以 [GTNH 中文维基的可添加 MOD](https://gtnh.huijiwiki.com/wiki/%E5%8F%AF%E6%B7%BB%E5%8A%A0MOD) 和模组作者的仓库为依据，覆盖 2.9.3 附加模组清单中的 30 个模组、OOU 本体和 XML 脚本包。目录中没有收录的 JAR、源码包和开发辅助包会在表格下方单独列出。以原始文件名识别版本，建议保留下载时的名称。
+
+- 常规项目使用 GitHub 的最新正式发布链接。多版本项目读取近期发布附件，排除草稿及预发布，保留 JourneyMap 的 Unlimited 或 FairPlay 分支。GTNR 和 GTNRLib 共用一次请求，分别读取各自的 JAR 版本。AE2 Thing 固定使用 [GTNotLeisure 维护的 Fork](https://github.com/GTNotLeisure/AE2Things)。
+- [GTNL 开发包](https://github.com/GTNotLeisure/GT-Not-Leisure/releases/tag/dev-build) 按本地分支和构建序号比较。GTNH-Omni 使用本机 Git 读取远端版本标签，需要已登录并有对应仓库的读取权限。未安装 Git 或权限不足只影响这一项。
+- [OOU 本体](https://github.com/CCYF78/OmniOcular-Unofficial/releases) 与 [XML 脚本包](https://github.com/CCYF78/GTNH_OmniOcular/releases) 分别查询。脚本包没有内置统一版本号，助手通过原始 `OmniOcular.zip` 大小推断发布版本。只有解压目录时按 XML 最近修改日期推断。重新打包或手动修改可能影响判断，无法唯一匹配时会显示「需确认」。
+- 查询并发上限为 4。当前进程内成功的结果保留 5 分钟，失败项可再次查询。GitHub 限流时按提示稍后重试。查看结果不会触发自动下载。
 
 ## 多套预设
 
@@ -49,11 +62,12 @@
 | 最高加速档位（0 至 32） | `config/Torcherino/Torcherino.cfg` | `speed` | `I:maxSpeedLevel` | 16 |
 | 绑定机器数（1 至 256） | 同上 | `flashtorcherino` | `I:flashMaxBoundMachines` | 128 |
 | 电网下行损耗 | `config/gtswn/gtswn_network.cfg` | `general` | `S:DownlinkLossEU` | 保持原值 |
+| 动力仓上行损耗 | 同上 | `general` | `S:SecondaryUplinkLossEU` | 保持原值 |
 | 一键存放半径 | `config/bogosorter.cfg` | `general → dropoff` | `I:dropoffRadius` | 保持原值 |
 
 - 第一人称动画仅影响客户端，另支持同目录的 `client.cfg`、`config/GTNeverReset/GTNRLib.cfg` 和无扩展名的 `config/GTNeverReset/GTNRLib`。火把兼容 `config/Torcherino.cfg`。新旧文件并存时优先读取表中路径。
 - 额外消耗支持 −1000 至 1000，探矿间隔为 0.1 至 3600 秒。部分 EZMiner 版本会忽略时运上限，掉落由实际模组决定。
-- GTSWN 下行损耗是 0 至 10 的系数。填 0.15 时，机器收到 100 EU，电网扣 115 EU。填 0 取消该项损耗，保留上行和次级网络参数。兼容同键的 `D` 类型和 `config/gtswn_network.cfg`。
+- GTSWN 下行损耗是 0 至 10 的系数。填 0.15 时，机器收到 100 EU，电网扣 115 EU。[无线链路动力仓](https://github.com/MIAOKATZE/GT-Simple-Wireless-Network/blob/v2.2.29/src/main/java/com/miaokatze/gtswn/common/machine/WirelessLinkDynamoHatch.java) 的上行损耗范围为 0 至 1，默认 0.1 表示送出 100 EU，电网收到 90 EU。填 0 可取消对应损耗，填 1 时动力仓无法上传。两项独立，兼容同键的 `D` 类型和 `config/gtswn_network.cfg`。动力覆盖板和特殊仓室下行参数保持原值。
 - GTNH 2.9.3 把一键存放半径放在 BogoSorter 中，默认 4 格，建议值为 6 格。如果实例确实在 ServerUtilities 中生成了同名分组和键，该项也会出现在专页，两个文件独立写入。
 
 ## ServerUtilities
@@ -109,11 +123,14 @@ go install github.com/tc-hib/go-winres@v0.3.3
 
 产物位于源码上一级目录。版本号来自 `frontend/package.json`，Windows 文件属性由 `winres/winres.json` 指定。
 
-- `app.go`、`main.go` 管理 Wails 窗口、目录选择、退出提醒和接口绑定。
+可选的构建环境变量 `GTNH_MOD_DIRECTORY` 用于指定本机首次打开「模组更新」的目录。设置后该路径会写入应用，公开分发时请留空。未指定时优先使用上次选择的查询目录，其次使用当前实例。
+
+- `app.go`、`main.go` 管理 Wails 窗口、目录选择、退出提醒和接口绑定。`mod_updates.go` 负责查询事件与停止操作。
 - `internal/catalog` 按模组定义路径、分组、类型、范围和内置预设。
 - `internal/configfile` 分别解析 Forge 和权限组文本，共享按字节位置的替换逻辑。
 - `internal/editor` 负责目录解析、配置读取、变更计划和写入。 `internal/backup` 保存原文件及记录，`internal/presets` 存储用户预设。
-- `frontend/src` 下的 `domain` 处理值与草稿，`state` 管理交互，`shell`、`settings`、`dialogs` 和 `styles` 分别组织窗口、设置页面、弹窗与样式。
+- `internal/mods` 保存模组与仓库的对应关系，识别本地目录、文件和版本。`internal/github` 负责发布信息与远端标签读取。`internal/updates` 合并请求、选择对应的发布附件并比较版本。
+- `frontend/src` 下的 `domain` 处理数据与草稿，`state` 管理交互，`shell`、`settings`、`updates`、`dialogs` 和 `styles` 分别组织窗口、设置、模组更新、弹窗与样式。
 
 ## 复用与参考
 

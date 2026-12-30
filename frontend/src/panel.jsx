@@ -6,6 +6,8 @@ import { GeneralPage } from './settings/GeneralPage.jsx';
 import { SettingsNav } from './settings/SettingsNav.jsx';
 import { UtilitiesPage } from './settings/utilities/UtilitiesPage.jsx';
 import { Dialogs } from './dialogs/Dialogs.jsx';
+import { UpdatesPage } from './updates/UpdatesPage.jsx';
+import { updatesOpen } from './state/updates.js';
 import { startDesktop } from './state/lifecycle.js';
 import { busy, session, utilities } from './state/workspace.js';
 import { toast } from './state/feedback.js';
@@ -18,6 +20,27 @@ import './styles/controls.css';
 import './styles/dialogs.css';
 import './styles/pages.css';
 import './styles/presets.css';
+import './styles/updates.css';
+import './styles/versions.css';
+
+function ConfigPage() {
+  return (
+    <>
+      <main class="scroll-area">
+        <div class="layout content">
+          <InstanceBanner />
+          {session.value.items.length > 0 && (
+            <>
+              <SettingsNav />
+              {utilities.value ? <UtilitiesPage /> : <GeneralPage />}
+            </>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}
 
 function Panel() {
   const working = busy.value;
@@ -25,21 +48,10 @@ function Panel() {
     <>
       <div class="surface" inert={working ? true : undefined}>
         <Header />
-        <main class="scroll-area">
-          <div class="layout content">
-            <InstanceBanner />
-            {session.value.items.length > 0 && (
-              <>
-                <SettingsNav />
-                {utilities.value ? <UtilitiesPage /> : <GeneralPage />}
-              </>
-            )}
-          </div>
-        </main>
-        <Footer />
+        {updatesOpen.value ? <UpdatesPage /> : <ConfigPage />}
         <div class="drop-overlay">
           <FolderInput size={36} />
-          <strong>松开以载入文件夹</strong>
+          <strong>{updatesOpen.value ? '松开以读取模组清单' : '松开以载入文件夹'}</strong>
         </div>
       </div>
       {working && (

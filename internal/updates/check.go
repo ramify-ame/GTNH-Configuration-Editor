@@ -9,7 +9,16 @@ import (
 type response struct {
 	source   github.Source
 	snapshot github.Snapshot
+	packs    []weeklyPack
 	err      error
+}
+
+func newResponse(source github.Source, snapshot github.Snapshot, err error) response {
+	result := response{source: source, snapshot: snapshot, err: err}
+	if source.Feed == github.Weekly {
+		result.packs = weeklyPacks(source.Repo, snapshot.Releases)
+	}
+	return result
 }
 
 // Check groups shared releases, limits in-flight requests and publishes each completed row.
@@ -29,7 +38,7 @@ func (report *Report) Check(ctx context.Context, client *github.Client, publish 
 		go func() {
 			for source := range jobs {
 				snapshot, err := client.Load(ctx, source)
-				results <- response{source, snapshot, err}
+				results <- newResponse(source, snapshot, err)
 			}
 		}()
 	}
@@ -37,7 +46,7 @@ func (report *Report) Check(ctx context.Context, client *github.Client, publish 
 		result := <-results
 		for _, index := range groups[result.source] {
 			row := &report.Rows[index]
-			row.resolve(result.source.Feed, result.snapshot, result.err)
+			row.resolve(result)
 			publish(*row)
 		}
 	}

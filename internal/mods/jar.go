@@ -5,15 +5,6 @@ import (
 	"strings"
 )
 
-type File struct {
-	Project
-	Path        string `json:"path"`
-	Version     string `json:"local"`
-	Variant     string `json:"variant,omitempty"`
-	ArchiveSize int64  `json:"-"`
-	ScriptDate  string `json:"scriptDate,omitempty"`
-}
-
 // Jar identifies the distributable artifact and keeps its release track separate from its version.
 func Jar(path string) (File, bool) {
 	name := strings.ToLower(filepath.Base(path))
@@ -32,16 +23,19 @@ func Jar(path string) (File, bool) {
 }
 
 func auxiliary(stem string) bool {
-	for _, suffix := range []string{"-dev", "-sources", "-javadoc", "-predowngrade", "-downgraded", "-preshadow"} {
+	for _, suffix := range []string{"-dev", "-source", "-sources", "-javadoc", "-predowngrade", "-downgraded", "-preshadow"} {
 		if strings.HasSuffix(stem, suffix) {
 			return true
 		}
 	}
-	return strings.Contains(stem, "-sources-") || strings.Contains(stem, "-predowngrade-") || strings.Contains(stem, "-dev-")
+	return strings.Contains(stem, "-source-") || strings.Contains(stem, "-sources-") ||
+		strings.Contains(stem, "-predowngrade-") || strings.Contains(stem, "-dev-")
 }
 
 func (file *File) decode(version string) {
 	switch file.ID {
+	case "textures_patcher":
+		version, _, _ = strings.Cut(version, "-release-")
 	case "journeymap":
 		version = strings.TrimPrefix(version, "1.7.10-")
 		version, file.Variant, _ = strings.Cut(version, "-")

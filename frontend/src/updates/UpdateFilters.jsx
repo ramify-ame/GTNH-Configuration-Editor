@@ -38,8 +38,8 @@ export function UpdateFilters() {
         <input
           type="text"
           spellcheck={false}
-          aria-label="搜索模组或仓库"
-          placeholder="搜索模组或仓库"
+          aria-label="搜索模组、资源包或仓库"
+          placeholder="搜索项目或仓库"
           value={search.value}
           onInput={(event) => {
             search.value = event.currentTarget.value;

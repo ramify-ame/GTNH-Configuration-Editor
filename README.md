@@ -1,6 +1,6 @@
 # GTNH-Configuration Editor · GTNH 配置助手
 
-在 Windows 上编辑 GregTech: New Horizons 的客户端与服务端配置，或查询附加模组的 GitHub 发布版本。助手读取实例中的实际设置，支持保存多套预设、按权限组调整 ServerUtilities 规则，并在写入前自动备份原文件。
+在 Windows 上编辑 GregTech: New Horizons 的客户端与服务端配置，或查询附加模组和资源包的 GitHub 发布版本。助手读取实例中的实际设置，支持保存多套预设、按权限组调整 ServerUtilities 规则，并在写入前自动备份原文件。
 
 **[下载 Windows x64 应用](https://github.com/ramify-ame/GTNH-Configuration-Editor/releases/latest)** · [全部版本](https://github.com/ramify-ame/GTNH-Configuration-Editor/releases) · [从源码构建](#从源码构建) · [许可协议](LICENSE)
 
@@ -26,13 +26,16 @@
 
 ## 模组更新
 
-1. 打开「模组更新」，选择或拖入 `模组`、`mods`、它们的上级目录或启动器实例。助手会递归读取子目录，同时查找与 `模组` 同级的 `oou`，或实例下的 `config/OmniOcular`。此页面单独记住查询目录，切换页面不会清空配置草稿。
-2. 点击「一键查询」重新读取本地文件并访问 GitHub。查询会逐项显示结果，可中途停止。可按状态筛选、按名称或仓库搜索、复制更新清单，或点击右侧箭头打开对应的发布页。请在更新前自行确认整合包版本和前置依赖。
-3. 只想查看本地清单时，按 F5 或点击「重新扫描」。Ctrl + O 在本页选择模组目录，Ctrl + S 不会写入配置。助手不安装或替换模组，不向仓库发送本地路径或文件内容。
+1. 打开「模组更新」，选择或拖入 `模组`、`mods`、它们的上级目录或启动器实例。助手会递归读取子目录，同时查找与 `模组` 同级的 `oou`、`材质与光影` 和 `resourcepacks`，或实例下的 `config/OmniOcular`、`config/OmniOcular.zip` 和 `resourcepacks`。也可单独选择资源包目录。此页面单独记住查询目录，切换页面不会清空配置草稿。
+2. 点击「一键查询」重新读取本地文件并访问 GitHub。查询会逐项显示结果，可中途停止。可按状态筛选，按项目名、仓库、附件名或发布标签搜索，复制更新清单，或点击右侧箭头打开对应的发布页。请在更新前自行确认整合包版本和前置依赖。
+3. 只想查看本地清单时，按 F5 或点击「重新扫描」。Ctrl + O 在本页选择查询目录，Ctrl + S 不会写入配置。助手不安装或替换文件，不向仓库发送本地路径或文件内容。
 
-查询范围以 [GTNH 中文维基的可添加 MOD](https://gtnh.huijiwiki.com/wiki/%E5%8F%AF%E6%B7%BB%E5%8A%A0MOD) 和模组作者的仓库为依据，覆盖 2.9.3 附加模组清单中的 30 个模组、OOU 本体和 XML 脚本包。目录中没有收录的 JAR、源码包和开发辅助包会在表格下方单独列出。以原始文件名识别版本，建议保留下载时的名称。
+查询范围以 [GTNH 中文维基的可添加 MOD](https://gtnh.huijiwiki.com/wiki/%E5%8F%AF%E6%B7%BB%E5%8A%A0MOD) 和作者仓库为依据。只查询本地识别到的项目，请尽量保留下载时的文件名。未收录的 JAR、源码包和开发辅助包会在表格下方单独列出。
 
 - 常规项目使用 GitHub 的最新正式发布链接。多版本项目读取近期发布附件，排除草稿及预发布，保留 JourneyMap 的 Unlimited 或 FairPlay 分支。GTNR 和 GTNRLib 共用一次请求，分别读取各自的 JAR 版本。AE2 Thing 固定使用 [GTNotLeisure 维护的 Fork](https://github.com/GTNotLeisure/AE2Things)。
+- [Textures Patcher](https://github.com/ModernityGTNH/Textures-Patcher/releases) 从 `Textures_Patcher-版本-release-构建编号.jar` 或旧版 `Textures_Patcher-版本.jar` 读取版本号。[TC Auto Research GTNH](https://github.com/quanquan1014/TCAutoResearchGTNH/releases) 将 `tcautoresearchgtnh-版本.jar` 与正式版标签比较。
+- [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH/releases) 主包按文件名中的分支和构建编号定位周更日期。`Modernity-29x-构建编号.zip` 与 `Modernity-2.9.x-构建编号.zip` 属于同一分支。保留原名且含 `pack.mcmeta` 的解压目录也可识别。Dark UI 和 Addon 不参与查询。
+- [Modernity-GTNH-UI](https://github.com/ModernityGTNH/Modernity-GTNH-UI/releases) 使用独立仓库的周更日期。建议保留 `Modernity-GTNH-UI-年-月-日.zip` 的日期。对于随主包发布的 `Modernity-GTNH-UI.zip`，助手按原始 ZIP 大小推断。若多个版本大小相同、文件经过重新打包或构建编号不在近期记录中，无法确定本地版本时会显示「需确认」，并保留可用的远端版本和发布页。
 - [GTNL 开发包](https://github.com/GTNotLeisure/GT-Not-Leisure/releases/tag/dev-build) 按本地分支和构建序号比较。GTNH-Omni 使用本机 Git 读取远端版本标签，需要已登录并有对应仓库的读取权限。未安装 Git 或权限不足只影响这一项。
 - [OOU 本体](https://github.com/CCYF78/OmniOcular-Unofficial/releases) 与 [XML 脚本包](https://github.com/CCYF78/GTNH_OmniOcular/releases) 分别查询。脚本包没有内置统一版本号，助手通过原始 `OmniOcular.zip` 大小推断发布版本。只有解压目录时按 XML 最近修改日期推断。重新打包或手动修改可能影响判断，无法唯一匹配时会显示「需确认」。
 - 查询并发上限为 4。当前进程内成功的结果保留 5 分钟，失败项可再次查询。GitHub 限流时按提示稍后重试。查看结果不会触发自动下载。
@@ -129,7 +132,7 @@ go install github.com/tc-hib/go-winres@v0.3.3
 - `internal/catalog` 按模组定义路径、分组、类型、范围和内置预设。
 - `internal/configfile` 分别解析 Forge 和权限组文本，共享按字节位置的替换逻辑。
 - `internal/editor` 负责目录解析、配置读取、变更计划和写入。 `internal/backup` 保存原文件及记录，`internal/presets` 存储用户预设。
-- `internal/mods` 保存模组与仓库的对应关系，识别本地目录、文件和版本。`internal/github` 负责发布信息与远端标签读取。`internal/updates` 合并请求、选择对应的发布附件并比较版本。
+- `internal/mods` 保存模组、脚本包和资源包与仓库的对应关系，识别本地目录、文件和版本。`internal/github` 负责发布信息与远端标签读取。`internal/updates` 合并请求、选择对应的发布附件并比较版本。
 - `frontend/src` 下的 `domain` 处理数据与草稿，`state` 管理交互，`shell`、`settings`、`updates`、`dialogs` 和 `styles` 分别组织窗口、设置、模组更新、弹窗与样式。
 
 ## 复用与参考

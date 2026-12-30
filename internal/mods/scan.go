@@ -23,7 +23,7 @@ type scanner struct {
 	pack File
 }
 
-// Scan reads names and script metadata in a single pass, without opening any JARs.
+// Scan reads names and metadata in a single pass, without opening any archives.
 func Scan(folder string) (Inventory, error) {
 	root, extra, err := locate(folder)
 	if err != nil {
@@ -34,7 +34,7 @@ func Scan(folder string) (Inventory, error) {
 		pack:      File{Project: scripts},
 	}
 	if err := filepath.WalkDir(root, s.visit); err != nil {
-		return Inventory{}, fmt.Errorf("无法读取模组目录，%w", err)
+		return Inventory{}, fmt.Errorf("无法读取查询目录，%w", err)
 	}
 	for _, additional := range extra {
 		if err := filepath.WalkDir(additional, func(path string, entry fs.DirEntry, err error) error {
@@ -43,7 +43,7 @@ func Scan(folder string) (Inventory, error) {
 			}
 			return s.visit(path, entry, err)
 		}); err != nil {
-			return Inventory{}, fmt.Errorf("无法读取 OOU，%w", err)
+			return Inventory{}, fmt.Errorf("无法读取 %s，%w", additional, err)
 		}
 	}
 	if s.pack.Path != "" {
@@ -80,6 +80,24 @@ func (s *scanner) visit(path string, entry fs.DirEntry, err error) error {
 		}
 		s.pack.Path = path
 		s.pack.ArchiveSize = info.Size()
+	case strings.HasSuffix(name, ".zip"):
+		file, ok := resourceName(path, strings.TrimSuffix(name, ".zip"))
+		if !ok {
+			return nil
+		}
+		if file.Version == "" {
+			info, err := entry.Info()
+			if err != nil {
+				return err
+			}
+			file.ArchiveSize = info.Size()
+		}
+		s.Files = append(s.Files, file)
+	case name == "pack.mcmeta":
+		dir := filepath.Dir(path)
+		if file, ok := resourceName(dir, strings.ToLower(filepath.Base(dir))); ok {
+			s.Files = append(s.Files, file)
+		}
 	case strings.HasSuffix(name, ".xml") && strings.EqualFold(filepath.Base(filepath.Dir(path)), "OmniOcular"):
 		info, err := entry.Info()
 		if err != nil {

@@ -40,21 +40,25 @@ func Read(folder string) (Report, error) {
 	return report, nil
 }
 
-func (r *Row) resolve(feed github.Feed, snapshot github.Snapshot, err error) {
-	if errors.Is(err, context.Canceled) {
+func (r *Row) resolve(result response) {
+	if errors.Is(result.err, context.Canceled) {
 		r.Status = "stopped"
 		return
 	}
-	if err != nil {
+	if result.err != nil {
 		r.Status = "failed"
-		r.Note = err.Error()
+		r.Note = result.err.Error()
 		return
 	}
+	snapshot, feed := result.snapshot, result.source.Feed
 	r.Checked = snapshot.Checked.Format(time.RFC3339)
 	var remote candidate
-	if r.ID == "oou-xml" {
+	switch {
+	case r.ID == "oou-xml":
 		remote = r.scriptRelease(snapshot.Releases)
-	} else {
+	case feed == github.Weekly:
+		remote = r.packRelease(result.packs)
+	default:
 		remote = findRelease(r.File, feed, snapshot.Releases)
 	}
 	if remote.version == "" {

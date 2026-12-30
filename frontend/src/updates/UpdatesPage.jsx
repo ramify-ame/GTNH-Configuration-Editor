@@ -8,12 +8,12 @@ import { UpdateFooter } from './UpdateFooter.jsx';
 
 function EmptyList() {
   const { folder, rows } = inventory.value;
-  if (stage.value === 'reading') return <p class="mods-empty">正在读取模组…</p>;
+  if (stage.value === 'reading') return <p class="mods-empty">正在读取本地清单…</p>;
   if (rows.length) {
     return (
       <div class="mods-empty">
         <PackageSearch size={29} />
-        <h2>没有符合条件的模组</h2>
+        <h2>没有符合条件的项目</h2>
         <button
           class="inline-link"
           onClick={() => {
@@ -30,11 +30,15 @@ function EmptyList() {
     <div class="mods-empty">
       <FolderSearch size={29} />
       <h2>
-        {scanError.value ? '读取目录失败' : folder ? '没有找到已收录的模组' : '拖入模组文件夹'}
+        {scanError.value
+          ? '读取目录失败'
+          : folder
+            ? '没有找到已收录的项目'
+            : '拖入模组或资源包目录'}
       </h2>
       <p class="preserve">
         {scanError.value ||
-          '可选择「模组」、mods 或游戏实例。助手会读取子目录中的 JAR 和 OOU 脚本包。'}
+          '选择游戏实例可一起查询模组、OOU 脚本和 Modernity 资源包。也可以单独选择「材质与光影」或 resourcepacks。'}
       </p>
     </div>
   );

@@ -11,7 +11,7 @@ import (
 
 func (a *App) ChooseModDirectory() (string, error) {
 	return runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{
-		Title:           "选择模组文件夹、整合包目录或游戏实例",
+		Title:           "选择模组目录、资源包目录或游戏实例",
 		ShowHiddenFiles: true,
 	})
 }

@@ -49,7 +49,7 @@ export function startDesktop() {
     if (busy.value || dialog.value) return;
     if (updatesOpen.value) {
       if (paths.length === 1) scanMods(paths[0]);
-      else report('一次选择一个目录', '请拖入一个模组文件夹或游戏实例。');
+      else report('一次选择一个目录', '请拖入一个模组目录、资源包目录或游戏实例。');
     } else {
       dropDirectory(paths);
     }

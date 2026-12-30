@@ -28,7 +28,7 @@ export function openUpdates() {
 export function chooseMods() {
   if (stage.value !== 'idle') return;
   request(
-    '选择模组目录',
+    '选择查询目录',
     () => app.ChooseModDirectory(),
     (folder) => {
       if (folder) scanMods(folder);

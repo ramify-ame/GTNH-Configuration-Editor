@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createSession, pendingEdits, withReceipt, withValues } from '../src/domain/drafts.js';
 import { makePreset, matchPreset, saveChoices } from '../src/domain/presets.js';
+import { summarize, updateList, visibleRows } from '../src/domain/updates.js';
 
 test('跨页草稿可在应用前后保存，套用只匹配目标实例中的同名权限组', () => {
   const session = createSession({
@@ -55,5 +56,34 @@ test('跨页草稿可在应用前后保存，套用只匹配目标实例中的�
   assert.deepEqual(
     skipped.map(({ id }) => id),
     ['su.rank.vip.cooldown'],
+  );
+});
+
+test('资源包能按发布附件搜索，更新清单保留分支、日期和发布链接', () => {
+  const rows = [
+    {
+      name: 'Modernity-GTNH',
+      repo: 'ModernityGTNH/Modernity-GTNH',
+      path: 'resourcepacks/Modernity-29x-2d265ed.zip',
+      local: '2026-12-25',
+      latest: '2026-12-28',
+      variant: '2.9.x',
+      latestVariant: '2.9.x',
+      tag: 'weekly-29x-2026-12-28',
+      asset: 'Modernity-29x-65a0d0e.zip',
+      status: 'update',
+    },
+    {
+      name: 'Modernity-GTNH-UI',
+      path: 'resourcepacks/Modernity-GTNH-UI.zip',
+      status: 'review',
+    },
+  ];
+  assert.equal(summarize(rows).attention, 1);
+  assert.deepEqual(visibleRows(rows, 'update', '65A0D0E', false), [rows[0]]);
+  assert.equal(
+    updateList(rows),
+    'Modernity-GTNH  2026-12-25 (GTNH 2.9.x) → 2026-12-28 (GTNH 2.9.x)\n' +
+      'https://github.com/ModernityGTNH/Modernity-GTNH/releases/tag/weekly-29x-2026-12-28',
   );
 });

@@ -9,7 +9,7 @@ export function UpdateBanner() {
   const showInstance = instance && folder !== instance + '\\mods';
   const showDefault = DEFAULT_MOD_DIRECTORY && DEFAULT_MOD_DIRECTORY !== folder;
   return (
-    <section class="banner loaded mods-banner" aria-label="模组查询目录">
+    <section class="banner loaded mods-banner" aria-label="模组与资源包查询目录">
       <div class="landscape" />
       <div class="banner-info">
         <div class="instance-line">
@@ -27,14 +27,14 @@ export function UpdateBanner() {
             <bdi>{folder}</bdi>
           </p>
         ) : (
-          <p class="guide">加载本地模组清单，点击「一键查询」查看 GitHub 上的新版本。</p>
+          <p class="guide">读取本地模组和资源包，点击「一键查询」查看 GitHub 上的新版本。</p>
         )}
         <div class="directory-actions">
           <button
             class={folder ? 'secondary' : 'primary'}
             onClick={chooseMods}
             disabled={locked}
-            title="选择模组目录  Ctrl+O"
+            title="选择模组、资源包或游戏实例目录  Ctrl+O"
           >
             <FolderOpen size={16} />
             {folder ? '更换目录' : '选择目录'}
@@ -66,7 +66,7 @@ export function UpdateBanner() {
               class="small-icon"
               onClick={() => scanMods(DEFAULT_MOD_DIRECTORY)}
               disabled={locked}
-              aria-label="恢复默认模组目录"
+              aria-label="恢复默认查询目录"
               title={'恢复默认目录  ' + DEFAULT_MOD_DIRECTORY}
             >
               <CornerUpLeft size={16} />

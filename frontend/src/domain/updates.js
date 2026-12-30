@@ -41,9 +41,16 @@ export function visibleRows(rows, group, search, checking) {
     if (group !== 'all' && states[row.status].group !== group) return false;
     return (
       !term ||
-      [row.name, row.id, row.repo, row.path.split(/[\\/]/).at(-1), row.local, row.latest].some(
-        (text) => text?.toLowerCase().includes(term),
-      )
+      [
+        row.name,
+        row.id,
+        row.repo,
+        row.path.split(/[\\/]/).at(-1),
+        row.local,
+        row.latest,
+        row.asset,
+        row.tag,
+      ].some((text) => text?.toLowerCase().includes(term))
     );
   });
   if (!checking) result.sort((a, b) => priority[a.status] - priority[b.status]);

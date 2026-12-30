@@ -36,7 +36,10 @@ func (c *Client) latest(ctx context.Context, repo string) ([]Release, error) {
 // releases fetches asset names for projects with separate builds, libraries or rolling tags.
 func (c *Client) releases(ctx context.Context, source Source) ([]Release, error) {
 	path := "/releases?per_page=12"
-	if source.Feed == DevBuild {
+	switch source.Feed {
+	case Weekly:
+		path = "/releases?per_page=100"
+	case DevBuild:
 		path = "/releases/tags/dev-build"
 	}
 	resp, err := get(ctx, &c.http, "https://api.github.com/repos/"+source.Repo+path)

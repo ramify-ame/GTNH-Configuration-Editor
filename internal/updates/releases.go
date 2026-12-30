@@ -12,12 +12,14 @@ func sourceFor(file mods.File) github.Source {
 	switch file.ID {
 	case "gtnh-omni":
 		source.Feed = github.GitTags
+	case "modernity-gtnh", "modernity-gtnh-ui":
+		source.Feed = github.Weekly
 	case "sciencenotleisure":
 		source.Feed = github.Assets
 		if strings.HasPrefix(file.Variant, "dev-") {
 			source.Feed = github.DevBuild
 		}
-	case "gtneverreset", "gtnrlib", "libertas", "simplification", "oou-xml":
+	case "gtneverreset", "gtnrlib", "libertas", "simplification", "oou-xml", "textures_patcher":
 		source.Feed = github.Assets
 	default:
 		if strings.HasPrefix(file.Repo, "czqwq/") || strings.HasPrefix(file.Repo, "GTNotLeisure/") {

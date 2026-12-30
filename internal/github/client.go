@@ -15,6 +15,7 @@ type Feed int
 const (
 	Latest Feed = iota
 	Assets
+	Weekly
 	DevBuild
 	GitTags
 )
@@ -64,7 +65,7 @@ func (c *Client) Load(ctx context.Context, source Source) (Snapshot, error) {
 	if ok && time.Since(snapshot.Checked) < 5*time.Minute {
 		return snapshot, nil
 	}
-	if (source.Feed == Assets || source.Feed == DevBuild) && time.Now().Before(reset) {
+	if (source.Feed == Assets || source.Feed == Weekly || source.Feed == DevBuild) && time.Now().Before(reset) {
 		return Snapshot{}, limitError(reset)
 	}
 
@@ -94,7 +95,7 @@ func (c *Client) fetch(ctx context.Context, source Source) ([]Release, error) {
 	switch source.Feed {
 	case GitTags:
 		return gitTags(ctx, source.Repo)
-	case Assets, DevBuild:
+	case Assets, Weekly, DevBuild:
 		return c.releases(ctx, source)
 	case Latest:
 		return c.latest(ctx, source.Repo)

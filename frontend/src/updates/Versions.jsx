@@ -53,7 +53,12 @@ function State({ row }) {
 }
 
 function VersionRow({ row }) {
-  const scripts = row.id === 'oou-xml';
+  const missing =
+    row.id === 'oou-xml'
+      ? row.scriptDate || 'ZIP 包'
+      : row.path.toLowerCase().endsWith('.zip')
+        ? '未标日期'
+        : '未知';
   const link = releaseLink(row);
   const details = row.asset || row.tag;
   const channel =
@@ -73,7 +78,7 @@ function VersionRow({ row }) {
             version={row.local}
             variant={row.variant}
             title={row.path}
-            missing={scripts ? row.scriptDate || 'ZIP 包' : '未知'}
+            missing={missing}
           />
         </td>
         <td class="version-latest">
@@ -121,7 +126,7 @@ function VersionRow({ row }) {
 
 export function Versions({ rows }) {
   return (
-    <table class="version-table" aria-label="本地与 GitHub 模组版本">
+    <table class="version-table" aria-label="本地与 GitHub 的模组和资源包版本">
       <colgroup>
         <col class="project-col" />
         <col />
@@ -131,7 +136,7 @@ export function Versions({ rows }) {
       </colgroup>
       <thead>
         <tr>
-          <th scope="col">模组与仓库</th>
+          <th scope="col">项目与仓库</th>
           <th scope="col">本地版本</th>
           <th scope="col">最新版本</th>
           <th scope="col">更新状态</th>
